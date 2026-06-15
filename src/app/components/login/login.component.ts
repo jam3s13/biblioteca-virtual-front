@@ -49,7 +49,7 @@ export class LoginComponent implements OnInit {
         console.log('¡Acceso concedido! Token guardado.');
         
         // Redirigimos al catálogo de libros
-        this.router.navigate(['/libros']); 
+        this.router.navigate(['/dashboard/libros']);
       },
       error: (err: any) => {
         console.error('Error en el login', err);

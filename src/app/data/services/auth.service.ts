@@ -46,13 +46,21 @@ export class AuthService {
    * NUEVO: Decodifica el token para obtener el Rol del usuario
    * Asume que Spring Boot guardó el rol en el payload del JWT bajo la clave "role" o "roles"
    */
-  obtenerRolUsuario(): string | null {
+obtenerRolUsuario(): string | null {
     const token = this.obtenerToken();
     if (token) {
       try {
         const payloadDecodificado: any = jwtDecode(token);
-        // Ajusta 'role' según cómo lo envíe tu backend (ej. 'roles', 'authorities')
-        return payloadDecodificado.role || null; 
+        
+        // 2. AÑADIMOS 'rol' A LA BÚSQUEDA (El nombre exacto que usa tu Spring Boot)
+        const rolExtraido = payloadDecodificado.rol || payloadDecodificado.role || payloadDecodificado.roles || payloadDecodificado.authorities || null;
+        
+        if (Array.isArray(rolExtraido) && rolExtraido.length > 0) {
+          return rolExtraido[0].authority ? rolExtraido[0].authority : rolExtraido[0];
+        }
+
+        return rolExtraido; 
+        
       } catch (Error) {
         return null;
       }
@@ -61,10 +69,15 @@ export class AuthService {
   }
 
   esAdministrador(): boolean {
-    return this.obtenerRolUsuario() === 'ADMINISTRADOR';
+    const rol = this.obtenerRolUsuario();
+    console.log("🛡️ Rol evaluado por Angular: ", rol);
+    
+    // Validamos ambas opciones (Con y sin prefijo ROLE_)
+    return rol === 'ADMINISTRADOR' || rol === 'ROLE_ADMINISTRADOR';
   }
 
   esLector(): boolean {
-    return this.obtenerRolUsuario() === 'LECTOR';
+    const rol = this.obtenerRolUsuario();
+    return rol === 'LECTOR' || rol === 'ROLE_LECTOR';
   }
 }

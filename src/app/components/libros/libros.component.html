@@ -1,1 +1,108 @@
-<p>libros works!</p>
+<div class="d-flex justify-content-end mb-3" *ngIf="esAdmin">
+    <button class="btn btn-success" (click)="abrirModal(modalNuevoLibro)">
+        + Agregar Nuevo Libro
+    </button>
+</div>
+
+<div class="container mt-4">
+    <h2>Catálogo de Libros</h2>
+
+    <div class="mb-3" *ngIf="esAdmin">
+        <button class="btn btn-warning" [disabled]="!libroSeleccionado" (click)="editarLibro(modalNuevoLibro)">
+            Editar Fila
+        </button>
+
+        <button class="btn btn-danger ms-2" [disabled]="!libroSeleccionado" (click)="eliminarLibro()">
+            Eliminar Fila
+        </button>
+    </div>
+
+    <table class="table table-striped table-hover mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>ISBN</th>
+                <th>Categoría</th>
+                <th>Stock</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let libro of libros" 
+                (click)="seleccionarFila(libro)" 
+                [class.table-primary]="libroSeleccionado === libro"
+                style="cursor: pointer;">
+                
+                <td>{{ libro.titulo }}</td>
+                <td>{{ libro.autor }}</td>
+                <td>{{ libro.isbn }}</td>
+                <td>{{ libro.categoria.nombre }}</td>
+                <td>{{ libro.stockDisponible }} / {{ libro.stockTotal }}</td>
+                <td>
+                    <span class="badge" [ngClass]="libro.stockDisponible > 0 ? 'bg-success' : 'bg-danger'">
+                        {{ libro.stockDisponible > 0 ? 'Disponible' : 'Agotado' }}
+                    </span>
+                </td>
+            </tr>
+            <tr *ngIf="libros.length === 0">
+                <td colspan="6" class="text-center">No hay libros disponibles en el catálogo.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<ng-template #modalNuevoLibro let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-nuevo-libro">Registrar / Editar Libro</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+    </div>
+
+    <div class="modal-body">
+        <form [formGroup]="libroForm">
+
+            <div class="mb-3">
+                <label>Categoría</label>
+                <select formControlName="categoriaId" class="form-control">
+                    <option value="" disabled>Selecciona una categoría</option>
+                    <option *ngFor="let cat of categorias" [value]="cat.id">
+                        {{ cat.nombre }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="titulo" class="form-label">Título del Libro *</label>
+                <input type="text" id="titulo" class="form-control" formControlName="titulo"
+                    placeholder="Ej: Don Quijote de la Mancha">
+            </div>
+
+            <div class="mb-3">
+                <label for="autor" class="form-label">Autor *</label>
+                <input type="text" id="autor" class="form-control" formControlName="autor"
+                    placeholder="Ej: Miguel de Cervantes">
+            </div>
+
+            <div class="mb-3">
+                <label for="isbn" class="form-label">Código ISBN *</label>
+                <input type="text" id="isbn" class="form-control" formControlName="isbn"
+                    placeholder="Ej: 978-3-16-148410-0">
+                    
+            </div>
+
+            <div class="mb-3">
+                <label for="stockTotal" class="form-label">Stock Total de Ingreso *</label>
+                <input type="number" id="stockTotal" class="form-control" formControlName="stockTotal" min="1">
+                <small class="text-muted">El stock disponible se calculará automáticamente.</small>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancelar</button>
+        <button type="button" class="btn btn-primary" [disabled]="libroForm.invalid" (click)="guardarLibro(modal)">
+            Guardar Libro
+        </button>
+    </div>
+</ng-template>

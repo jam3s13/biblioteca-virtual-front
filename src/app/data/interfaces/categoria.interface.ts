@@ -6,4 +6,6 @@ export interface Categoria {
   
   // Nombre de la categoría (ej: "Ficción", "Ciencia", "Historia")
   nombre: string;
+
+  descripcion?: string; // <-- AÑADE ESTA LÍNEA
 }

@@ -5,6 +5,8 @@ import { LibrosComponent } from './components/libros/libros.component';
 // NUEVO: Importamos el Layout Base que creamos en la Fase 1
 // (Asegúrate de que la ruta relativa coincida con tu estructura de carpetas)
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
+import { CategoriasComponent } from './components/categorias/categorias.component';
+
 
 export const routes: Routes = [
   // 1. Rutas Públicas (Pantalla completa)
@@ -21,6 +23,8 @@ export const routes: Routes = [
       
       // Aquí se renderiza tu componente actual de libros DENTRO del layout
       { path: 'libros', component: LibrosComponent },
+
+      { path: 'categorias', component: CategoriasComponent },
       
       // Aquí más adelante engancharemos las nuevas pantallas sin alterar el diseño:
       // { path: 'categorias', component: CategoriasComponent },

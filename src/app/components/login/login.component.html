@@ -1,54 +1,43 @@
-<div class="container d-flex justify-content-center align-items-center vh-100">
-  <div class="card shadow p-4" style="max-width: 400px; width: 100%; border-radius: 12px;">
-    
-    <div class="text-center mb-4">
-      <h2 class="fw-bold text-primary">Biblioteca Virtual</h2>
-      <p class="text-muted">Inicia sesión en tu cuenta</p>
+<div class="container d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-lg border-0" style="width: 25rem; border-radius: 15px;">
+        <div class="card-body p-5">
+            
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-primary">📚 Biblioteca Virtual</h3>
+                <p class="text-muted">Inicia sesión en tu cuenta</p>
+            </div>
+
+            <div *ngIf="mensajeError" class="alert alert-danger py-2">{{ mensajeError }}</div>
+
+            <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Correo Electrónico</label>
+                    <input type="email" class="form-control" formControlName="correo" placeholder="usuario@correo.com">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Contraseña</label>
+                    <input type="password" class="form-control" formControlName="contrasena" placeholder="********">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-bold py-2" [disabled]="formulario.invalid">
+                    Entrar
+                </button>
+
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="mb-0">
+                    ¿No tienes cuenta? 
+                    <a routerLink="/registro" class="text-decoration-none fw-bold text-primary">
+                        Regístrate aquí
+                    </a>
+                </p>
+            </div>
+
+        </div>
     </div>
-
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
-      
-      <div class="mb-3">
-        <label for="correo" class="form-label fw-semibold">Correo Electrónico</label>
-        <input type="email" 
-               id="correo" 
-               formControlName="correo" 
-               class="form-control" 
-               [ngClass]="{ 'is-invalid': loginForm.get('correo')?.touched && loginForm.get('correo')?.invalid }"
-               placeholder="ej: lector@biblioteca.com" />
-        
-        <div class="invalid-feedback" *ngIf="loginForm.get('correo')?.touched && loginForm.get('correo')?.errors?.['required']">
-          El correo electrónico es obligatorio.
-        </div>
-        <div class="invalid-feedback" *ngIf="loginForm.get('correo')?.touched && loginForm.get('correo')?.errors?.['email']">
-          Por favor, ingresa un correo con formato válido.
-        </div>
-      </div>
-
-      <div class="mb-4">
-        <label for="contrasena" class="form-label fw-semibold">Contraseña</label>
-        <input type="password" 
-               id="contrasena" 
-               formControlName="contrasena" 
-               class="form-control" 
-               [ngClass]="{ 'is-invalid': loginForm.get('contrasena')?.touched && loginForm.get('contrasena')?.invalid }"
-               placeholder="••••••••" />
-               
-        <div class="invalid-feedback" *ngIf="loginForm.get('contrasena')?.touched && loginForm.get('contrasena')?.errors?.['required']">
-          La contraseña es obligatoria.
-        </div>
-      </div>
-
-      <button type="submit" 
-              class="btn btn-primary w-100 fw-bold py-2 mb-3" 
-              [disabled]="loginForm.invalid">
-        Ingresar
-      </button>
-
-      <div *ngIf="isLoginFailed" class="alert alert-danger text-center p-2" role="alert">
-        {{ errorMessage }}
-      </div>
-
-    </form>
-  </div>
 </div>

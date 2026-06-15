@@ -1,0 +1,48 @@
+<div class="container d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-lg border-0" style="width: 25rem; border-radius: 15px;">
+        <div class="card-body p-5">
+            
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-primary">📚 Biblioteca Virtual</h3>
+                <p class="text-muted">Crea tu cuenta de Lector</p>
+            </div>
+
+            <div *ngIf="mensajeError" class="alert alert-danger py-2">{{ mensajeError }}</div>
+
+            <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nombre Completo</label>
+                    <input type="text" class="form-control" formControlName="nombre" placeholder="Ej: Juan Pérez">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Correo Electrónico</label>
+                    <input type="email" class="form-control" formControlName="correo" placeholder="usuario@correo.com">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Contraseña</label>
+                    <input type="password" class="form-control" formControlName="contrasena" placeholder="********">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-bold py-2" [disabled]="formulario.invalid">
+                    Registrarme
+                </button>
+
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="mb-0">
+                    ¿Ya tienes una cuenta? 
+                    <a routerLink="/login" class="text-decoration-none fw-bold text-primary">
+                        Inicia sesión aquí
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>

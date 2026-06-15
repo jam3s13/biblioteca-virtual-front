@@ -30,6 +30,16 @@ export class AuthService {
     );
   }
 
+  // NUEVO METODO PARA REGISTRAR LECTORES
+  registrarLector(nombre: string, correo: string, contrasena: string): Observable<any> {
+    const nuevoUsuario = {
+      nombre: nombre,
+      correoElectronico: correo, // <-- Mapeamos al nombre del campo en Java
+      contrasena: contrasena
+    };
+    return this.http.post(`${this.endpoint}/registrar-lector`, nuevoUsuario);
+  }
+
   cerrarSesion(): void {
     localStorage.removeItem('jwt_token');
   }

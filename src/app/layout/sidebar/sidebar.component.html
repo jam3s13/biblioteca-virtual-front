@@ -1,25 +1,25 @@
 <div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark vh-100 shadow-sm" style="width: 250px;">
   <a class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-    <span class="fs-4 fw-bold">📚 Mi Biblioteca</span>
+    <span class="fs-4 fw-bold">Mi Biblioteca</span>
   </a>
   <hr>
   
   <ul class="nav nav-pills flex-column mb-auto gap-2">
     <li class="nav-item">
       <a routerLink="/dashboard/libros" routerLinkActive="active bg-primary" class="nav-link text-white">
-        🔍 Catálogo de Libros
+        Catálogo de Libros
       </a>
     </li>
 
     <li *ngIf="esAdmin" class="nav-item">
       <a routerLink="/dashboard/categorias" routerLinkActive="active bg-primary" class="nav-link text-white">
-        🏷️ Gestión de Categorías
+        Gestión de Categorías
       </a>
     </li>
 
     <li *ngIf="!esAdmin" class="nav-item">
       <a routerLink="/dashboard/reservas" routerLinkActive="active bg-primary" class="nav-link text-white">
-        🛒 Mis Reservas
+        Mis Reservas
       </a>
     </li>
   </ul>

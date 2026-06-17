@@ -1,39 +1,45 @@
-<div class="d-flex justify-content-end mb-3" *ngIf="esAdmin">
-    <button class="btn btn-success" (click)="abrirModal(modalNuevoLibro)">
-        + Agregar Nuevo Libro
-    </button>
-</div>
-
 <div class="container mt-4">
     <h2>Catálogo de Libros</h2>
 
-    <div class="mb-3" *ngIf="esAdmin">
-        <button class="btn btn-warning" [disabled]="!libroSeleccionado" (click)="editarLibro(modalNuevoLibro)">
-            Editar Fila
-        </button>
+    <!-- Barra de acciones unificada debajo del H2 -->
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3" *ngIf="esAdmin">
+        <!-- Izquierda: Editar y Eliminar -->
+        <div>
+            <button class="btn btn-warning" [disabled]="!libroSeleccionado" (click)="editarLibro(modalNuevoLibro)">
+                Editar
+            </button>
+            <button class="btn btn-danger ms-2" [disabled]="!libroSeleccionado" (click)="eliminarLibro()">
+                Eliminar
+            </button>
+        </div>
 
-        <button class="btn btn-danger ms-2" [disabled]="!libroSeleccionado" (click)="eliminarLibro()">
-            Eliminar Fila
-        </button>
+        <!-- Derecha: Agregar -->
+        <div>
+            <button class="btn btn-success" (click)="abrirModal(modalNuevoLibro)">
+                + Nuevo Libro
+            </button>
+        </div>
     </div>
 
+    <!-- Tabla del catálogo -->
     <table class="table table-striped table-hover mt-3">
-        <thead class="table-dark">
+        <thead class="table-dark text-center">
             <tr>
+                <th>ID</th>
                 <th>Título</th>
                 <th>Autor</th>
                 <th>ISBN</th>
                 <th>Categoría</th>
-                <th>Stock</th>
+                <th>Stock (D / T)</th>
                 <th>Estado</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="text-center">
             <tr *ngFor="let libro of libros" 
                 (click)="seleccionarFila(libro)" 
                 [class.table-primary]="libroSeleccionado === libro"
                 style="cursor: pointer;">
-                
+                <td class="text-center fw-bold">{{ libro.id }}</td>
                 <td>{{ libro.titulo }}</td>
                 <td>{{ libro.autor }}</td>
                 <td>{{ libro.isbn }}</td>
@@ -46,11 +52,12 @@
                 </td>
             </tr>
             <tr *ngIf="libros.length === 0">
-                <td colspan="6" class="text-center">No hay libros disponibles en el catálogo.</td>
+                <td colspan="7" class="text-center">No hay libros disponibles en el catálogo.</td>
             </tr>
         </tbody>
     </table>
 </div>
+
 
 <ng-template #modalNuevoLibro let-modal>
     <div class="modal-header">

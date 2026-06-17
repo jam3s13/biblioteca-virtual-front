@@ -131,7 +131,6 @@ export class LibrosComponent implements OnInit {
   }
 
   // 2. Método para capturar el clic en la fila
-  // 2. Método para capturar el clic en la fila
   seleccionarFila(libro: any) {
     // Si haces clic en el mismo, se deselecciona; si no, seleccionas el nuevo
     this.libroSeleccionado = this.libroSeleccionado === libro ? null : libro;

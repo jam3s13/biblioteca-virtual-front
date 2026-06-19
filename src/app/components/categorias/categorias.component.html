@@ -1,6 +1,7 @@
 <div class="container mt-4">
     <h2>Gestión de Categorías</h2>
 
+    <!-- Barra de acciones  -->
     <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
 
         <div class="d-flex gap-2">
@@ -48,14 +49,14 @@
 
 
 <ng-template #modalCategoria let-modal>
-    <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title fw-bold">
+    <div class="modal-header">
+        <h4 class="modal-title">
             {{ modoEdicion ? 'Editar Categoría' : 'Nueva Categoría' }}
-        </h5>
+        </h4>
         <button type="button" class="btn-close btn-close-white" (click)="modal.dismiss()"></button>
     </div>
 
-    <div class="modal-body p-4">
+    <div class="modal-body">
         <form [formGroup]="categoriaForm" (ngSubmit)="guardarCategoria(modal)">
             <div class="mb-3">
                 <label class="form-label">Nombre</label>

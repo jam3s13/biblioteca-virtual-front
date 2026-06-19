@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login.component';
-import { RegistroComponent } from './components/registro/registro.component'; // <-- NUEVO IMPORT
+import { RegistroComponent } from './components/registro/registro.component';
 import { LibrosComponent } from './components/libros/libros.component';
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
 import { CategoriasComponent } from './components/categorias/categorias.component';
 
 export const routes: Routes = [
-  // 1. Rutas Públicas (Pantalla completa)
+  // Rutas Públicas 
   { path: '', redirectTo: 'login', pathMatch: 'full' }, 
   { path: 'login', component: LoginComponent },
-  { path: 'registro', component: RegistroComponent }, // <-- NUEVA RUTA REGISTRADA
+  { path: 'registro', component: RegistroComponent },
 
-  // 2. Grupo de Rutas Protegidas bajo el Cascarón
+  // rutas protegidas
   {
     path: 'dashboard',
     component: DashboardLayoutComponent,
@@ -22,6 +22,5 @@ export const routes: Routes = [
     ]
   },
 
-  // 3. Comodín
   { path: '**', redirectTo: 'login' }
 ];

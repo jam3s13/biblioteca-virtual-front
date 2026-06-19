@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Categoria } from '../interfaces/categoria.interface'; // Ajusta la ruta si es diferente
+import { Categoria } from '../interfaces/categoria.interface';
 
 @Injectable({ providedIn: 'root' })
 export class CategoriaService {

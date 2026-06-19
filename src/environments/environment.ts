@@ -1,6 +1,5 @@
-// src/environments/environment.ts
 export const environment = {
   production: true,
-  // Agregamos la misma propiedad aquí para que TypeScript reconozca el molde globalmente
+  //Reconcimiento global de la propiedad
   apiUrl: 'http://localhost:8080/api'
 };

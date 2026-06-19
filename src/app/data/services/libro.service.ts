@@ -13,40 +13,29 @@ export class LibroService {
 
   constructor(private http: HttpClient) { }
 
-  // ==========================================
-  // RUTAS PÚBLICAS O DE LECTOR (Lectura)
-  // ==========================================
-
+  // Rutas publicas 
+  // Leer (GET)
   obtenerCatalogo(): Observable<Libro[]> {
     return this.http.get<Libro[]>(this.endpoint);
   }
 
+  // Leer (GET-id)
   obtenerLibroPorId(id: number): Observable<Libro> {
     return this.http.get<Libro>(`${this.endpoint}/${id}`);
   }
 
-  // ==========================================
-  // RUTAS PROTEGIDAS (Solo Administrador)
-  // ==========================================
-
-  /**
-   * NUEVO: Crea un nuevo libro en el sistema.
-   * Spring Boot verificará el JWT y exigirá el rol ADMINISTRADOR.
-   */
+  //Rutas admin
+  // Crear (POST)
   crearLibro(libro: Partial<Libro>): Observable<Libro> {
     return this.http.post<Libro>(this.endpoint, libro);
   }
 
-  /**
-   * NUEVO: Actualiza la información o el stock de un libro existente.
-   */
+  // Actualizar (PUT)
   actualizarLibro(id: number, libro: Partial<Libro>): Observable<Libro> {
     return this.http.put<Libro>(`${this.endpoint}/${id}`, libro);
   }
 
-  /**
-   * NUEVO: Elimina un libro del catálogo (si no tiene reservas activas).
-   */
+  // Eliminar (DELETE)
   eliminarLibro(id: number): Observable<void> {
     return this.http.delete<void>(`${this.endpoint}/${id}`);
   }

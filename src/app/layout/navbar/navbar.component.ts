@@ -14,7 +14,6 @@ export class NavbarComponent {
   private router = inject(Router);
 
   cerrarSesion(): void {
-    // Cerramos sesión borrando el token y devolviendo al usuario al login
     this.authService.cerrarSesion();
     this.router.navigate(['/login']);
   }

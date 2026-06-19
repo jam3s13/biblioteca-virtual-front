@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-// IMPORTANTE: Asegúrate de tener instalado @ng-bootstrap/ng-bootstrap
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap'; 
 import { CategoriaService } from '../../data/services/categoria.service';
 import { Categoria } from '../../data/interfaces/categoria.interface';
@@ -20,7 +19,7 @@ export class CategoriasComponent implements OnInit {
 
   private categoriaService = inject(CategoriaService);
   private fb = inject(FormBuilder);
-  private modalService = inject(NgbModal); // Inyectamos el servicio de modales
+  private modalService = inject(NgbModal); 
 
   ngOnInit(): void {
     this.cargarCategorias();
@@ -45,7 +44,6 @@ export class CategoriasComponent implements OnInit {
     this.categoriaSeleccionada = categoria;
   }
 
-  // Ahora recibe el template del HTML
   abrirModal(content: any): void {
     this.modoEdicion = false;
     this.categoriaForm.reset();
@@ -72,7 +70,7 @@ export class CategoriasComponent implements OnInit {
       this.categoriaService.actualizar(this.categoriaSeleccionada.id, datosFormulario).subscribe({
         next: () => {
           this.cargarCategorias();
-          modal.close(); // Cerramos el modal usando la referencia
+          modal.close(); 
         },
         error: (err) => console.error('Error al actualizar', err)
       });

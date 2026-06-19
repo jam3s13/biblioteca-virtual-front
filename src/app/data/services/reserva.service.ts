@@ -9,25 +9,18 @@ import { Reserva } from '../interfaces/reserva.interface';
   providedIn: 'root'
 })
 export class ReservaService {
-  // URL conectada al controlador de reservas: 'http://localhost:8080/api/reservas'
+
   private endpoint = `${environment.apiUrl}/reservas`;
 
   constructor(private http: HttpClient) { }
 
-  /**
-   * Método que el usuario (LECTOR) llama al dar clic en "Reservar".
-   * Enviamos el ID del usuario y el ID del libro al backend para que Spring Boot
-   * valide el límite de 3 libros y procese la concurrencia del stock.
-   */
+   // Crear (POST)
   crearReserva(idUsuario: number, idLibro: number): Observable<Reserva> {
-    // Mandamos los IDs en el cuerpo (body) de la petición POST
     const body = { usuarioId: idUsuario, libroId: idLibro };
     return this.http.post<Reserva>(this.endpoint, body);
   }
 
-  /**
-   * Método para que el lector vea su historial, o el administrador vea los pendientes.
-   */
+  // Leer (GET-id)
   obtenerReservasPorUsuario(idUsuario: number): Observable<Reserva[]> {
     return this.http.get<Reserva[]>(`${this.endpoint}/usuario/${idUsuario}`);
   }

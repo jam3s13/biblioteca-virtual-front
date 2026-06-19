@@ -1,12 +1,11 @@
-// src/app/app.component.ts
 import { Component } from '@angular/core';
 import { DiagnosticoComponent } from './shared/components/diagnostico/diagnostico.component';
-import { RouterOutlet } from '@angular/router'; // 1. Agrega esta importación
+import { RouterOutlet } from '@angular/router'; 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet], // 2. Agrega RouterOutlet aquí adentro
+  imports: [RouterOutlet], 
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

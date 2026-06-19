@@ -34,7 +34,7 @@ export class RegistroComponent implements OnInit {
     this.authService.registrarLector(nombre, correo, contrasena).subscribe({
       next: () => {
         alert('¡Registro exitoso! Ahora puedes iniciar sesión.');
-        this.router.navigate(['/login']); // Redirige al login tras tener éxito
+        this.router.navigate(['/login']); // Redirige al login después del login exitoso
       },
       error: (err) => {
         this.mensajeError = typeof err.error === 'string' ? err.error : 'Error al registrar el usuario.';

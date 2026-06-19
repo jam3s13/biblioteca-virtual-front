@@ -3,11 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-
-// Importamos nuestras interfaces recién creadas para validarlas en caliente
-import { Libro } from '../../../data/interfaces/libro.interface';
-import { Reserva } from '../../../data/interfaces/reserva.interface';
-
 import { LibroService } from '../../../data/services/libro.service';
 import { AuthService } from '../../../data/services/auth.service';
 
@@ -17,7 +12,7 @@ import { AuthService } from '../../../data/services/auth.service';
   imports: [CommonModule],
   template: `
     <div style="padding: 20px; font-family: sans-serif; border: 2px solid #ccc; border-radius: 8px; margin: 20px;">
-      <h2>⚙️ Panel de Diagnóstico 3.1 - Prueba de Login</h2>
+      <h2>Panel de Diagnóstico 3.1 - Prueba de Login</h2>
       <hr>
       <p><strong>URL del Backend:</strong> <code>{{ apiUrl }}</code></p>
       
@@ -41,20 +36,19 @@ export class DiagnosticoComponent implements OnInit {
   apiUrl: string = environment.apiUrl;
   mensajeLogin: string = 'Esperando acción... Haz clic en el botón azul.';
 
-  // 2. Inyectamos ambos servicios
+
   constructor(
     private libroService: LibroService,
     private authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    // Ya no llamamos a los libros al inicio para concentrarnos en el login
+
   }
 
   simularLogin(): void {
     this.mensajeLogin = 'Enviando credenciales a Spring Boot...';
-    
-    // 3. CAMBIA ESTOS DATOS por un correo y contraseña reales de tu tabla de PostgreSQL
+
     const correoPrueba = 'admin1@biblioteca.com'; 
     const passwordPrueba = 'james123';
 
@@ -65,9 +59,9 @@ export class DiagnosticoComponent implements OnInit {
       },
       error: (err) => {
         if (err.status === 403 || err.status === 401) {
-          this.mensajeLogin = '❌ Error de credenciales: Correo o contraseña incorrectos.';
+          this.mensajeLogin = 'Error de credenciales: Correo o contraseña incorrectos.';
         } else {
-          this.mensajeLogin = `❌ Error del servidor: HTTP ${err.status}`;
+          this.mensajeLogin = `Error del servidor: HTTP ${err.status}`;
         }
         console.error(err);
       }

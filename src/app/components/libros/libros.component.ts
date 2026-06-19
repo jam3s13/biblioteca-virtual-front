@@ -1,32 +1,31 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  ReactiveFormsModule,
-  FormBuilder,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import {ReactiveFormsModule,FormsModule, FormBuilder,FormGroup,Validators,} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-
 import { LibroService } from '../../data/services/libro.service';
 import { AuthService } from '../../data/services/auth.service';
-import { CategoriaService } from '../../data/services/categoria.service'; // Asegúrate de tener este servicio
+import { CategoriaService } from '../../data/services/categoria.service'; 
 import { Libro } from '../../data/interfaces/libro.interface';
 import { Categoria } from '../../data/interfaces/categoria.interface';
 
 @Component({
   selector: 'app-libros',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './libros.component.html',
   styleUrls: ['./libros.component.scss'],
 })
 export class LibrosComponent implements OnInit {
+  librosOriginales: Libro[] = []; 
   libros: Libro[] = [];
-  categorias: Categoria[] = []; // Lista para el select
+  categorias: Categoria[] = []; 
   esAdmin: boolean = false;
-
   libroSeleccionado: any = null;
+
+ 
+  filtroTexto: string = '';
+  filtroCategoriaId: string = '';
+  soloDisponibles: boolean = false;
 
   private fb = inject(FormBuilder);
   private modalService = inject(NgbModal);
@@ -41,23 +40,25 @@ export class LibrosComponent implements OnInit {
 
   ngOnInit(): void {
     this.esAdmin = this.authService.esAdministrador();
+
+    this.cargarCategorias(); 
     this.cargarLibros();
-    // CORRECCIÓN: Solo cargamos las categorías si es Administrador (para el modal)
-    if (this.esAdmin) {
-      this.cargarCategorias();
-    }
+
     this.libroForm = this.fb.group({
       titulo: ['', Validators.required],
       autor: ['', Validators.required],
       isbn: ['', [Validators.required, Validators.maxLength(20)]],
       stockTotal: [1, [Validators.required, Validators.min(1)]],
-      categoriaId: ['', Validators.required], // Campo obligatorio para la relación
+      categoriaId: ['', Validators.required], 
     });
   }
 
-  cargarLibros(): void {
+cargarLibros(): void {
     this.libroService.obtenerCatalogo().subscribe({
-      next: (data) => (this.libros = data),
+      next: (data) => {
+        this.librosOriginales = data;
+        this.aplicarFiltros(); // Aplicamos filtros iniciales (que los pasará a this.libros)
+      },
       error: (err) => console.error('Error al cargar libros', err),
     });
   }
@@ -69,8 +70,44 @@ export class LibrosComponent implements OnInit {
     });
   }
 
+  // MÉTODOS DE FILTRADO
+
+  aplicarFiltros(): void {
+    let resultado = this.librosOriginales;
+
+    // Buscador de Texto Libre (Título, Autor o ISBN)
+    if (this.filtroTexto.trim()) {
+      const texto = this.filtroTexto.toLowerCase().trim();
+      resultado = resultado.filter(libro => 
+        libro.titulo.toLowerCase().includes(texto) ||
+        libro.autor.toLowerCase().includes(texto) ||
+        libro.isbn.toLowerCase().includes(texto)
+      );
+    }
+
+    // Filtro por Categoría
+    if (this.filtroCategoriaId) {
+      resultado = resultado.filter(libro => libro.categoria.id === Number(this.filtroCategoriaId));
+    }
+
+    // Filtro de Disponibilidad
+    if (this.soloDisponibles) {
+      resultado = resultado.filter(libro => libro.stockDisponible > 0);
+    }
+
+    this.libros = resultado; // Pintamos en la tabla
+    this.libroSeleccionado = null; 
+  }
+
+  limpiarFiltros(): void {
+    this.filtroTexto = '';
+    this.filtroCategoriaId = '';
+    this.soloDisponibles = false;
+    this.aplicarFiltros();
+  }
+
   abrirModal(content: any): void {
-    this.libroSeleccionado = null; // IMPORTANTE: Resetea esto al crear
+    this.libroSeleccionado = null; 
     this.libroForm.reset({ stockTotal: 1, categoriaId: '' });
     this.modalService.open(content, { ariaLabelledBy: 'modal-nuevo-libro' });
   }
@@ -79,26 +116,22 @@ export class LibrosComponent implements OnInit {
     if (this.libroForm.valid) {
       const formData = this.libroForm.value;
 
-      // CORRECCIÓN 1: Construcción inteligente del objeto
+
       const libroData = {
         titulo: formData.titulo,
         autor: formData.autor,
         isbn: formData.isbn,
         stockTotal: formData.stockTotal,
-
-        // CORRECCIÓN 2 (Bug de Stock): Si es edición, respetamos el stockDisponible que ya tenía en la base de datos.
-        // Si es un libro nuevo, el disponible es igual al total.
         stockDisponible: this.libroSeleccionado
           ? this.libroSeleccionado.stockDisponible
           : formData.stockTotal,
         estado: 'DISPONIBLE',
 
-        // CORRECCIÓN 3: Aseguramos que el ID de la categoría se envíe como un Número Entero
         categoria: { id: Number(formData.categoriaId) },
       } as any;
 
       if (this.libroSeleccionado) {
-        // --- MODO EDICIÓN ---
+        //Modo edicion
         this.libroService
           .actualizarLibro(this.libroSeleccionado.id, libroData)
           .subscribe({
@@ -115,7 +148,7 @@ export class LibrosComponent implements OnInit {
             },
           });
       } else {
-        // --- MODO CREACIÓN ---
+        // Modo creación
         this.libroService.crearLibro(libroData).subscribe({
           next: () => {
             this.cargarLibros();
@@ -130,20 +163,17 @@ export class LibrosComponent implements OnInit {
     }
   }
 
-  // 2. Método para capturar el clic en la fila
+  // Método para capturar el clic en la fila
   seleccionarFila(libro: any) {
     // Si haces clic en el mismo, se deselecciona; si no, seleccionas el nuevo
     this.libroSeleccionado = this.libroSeleccionado === libro ? null : libro;
   }
 
-  // 3. Métodos de acción (que usarán el libroSeleccionado)
-
-  // NUEVO: Lógica de Edición reutilizando tu modal
+  //Métodos de acción 
   editarLibro(content: any) {
     if (this.libroSeleccionado) {
       console.log('Editando:', this.libroSeleccionado.id);
 
-      // Llenamos el formulario con los datos de la fila seleccionada
       this.libroForm.patchValue({
         titulo: this.libroSeleccionado.titulo,
         autor: this.libroSeleccionado.autor,
@@ -152,19 +182,17 @@ export class LibrosComponent implements OnInit {
         categoriaId: this.libroSeleccionado.categoria?.id || '',
       });
 
-      // Abrimos el mismo modal que usas para crear
       this.modalService.open(content, { ariaLabelledBy: 'modal-editar-libro' });
     }
   }
 
-  // CORREGIDO: Llamada al servicio correcta
+
   eliminarLibro() {
     if (this.libroSeleccionado) {
       const confirmacion = confirm(
         `¿Estás seguro de eliminar "${this.libroSeleccionado.titulo}"?`,
       );
       if (confirmacion) {
-        // CORRECCIÓN AQUÍ: Se cambió .eliminar por .eliminarLibro
         this.libroService.eliminarLibro(this.libroSeleccionado.id).subscribe({
           next: () => {
             this.cargarLibros(); // Refrescas la tabla

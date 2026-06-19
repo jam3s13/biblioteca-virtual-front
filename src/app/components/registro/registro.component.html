@@ -9,8 +9,7 @@
 
             <div *ngIf="mensajeError" class="alert alert-danger py-2">{{ mensajeError }}</div>
 
-            <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
-                
+            <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">    
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Nombre Completo</label>
                     <input type="text" class="form-control" formControlName="nombre" placeholder="nombre">
@@ -29,7 +28,6 @@
                 <button type="submit" class="btn btn-primary w-100 fw-bold py-2" [disabled]="formulario.invalid">
                     Registrarme
                 </button>
-
             </form>
 
             <hr class="my-4">
@@ -42,7 +40,6 @@
                     </a>
                 </p>
             </div>
-
         </div>
     </div>
 </div>

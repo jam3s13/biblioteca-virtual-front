@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router'; // Necesario para los enlaces [routerLink]
+import { RouterModule } from '@angular/router';
 import { AuthService } from '../../data/services/auth.service';
 
 @Component({
@@ -14,7 +14,6 @@ export class SidebarComponent implements OnInit {
   private authService = inject(AuthService);
 
   ngOnInit(): void {
-    // Leemos el rol dinámicamente desde el token
     this.esAdmin = this.authService.esAdministrador();
   }
 }
